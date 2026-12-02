@@ -3,10 +3,11 @@ import { runPathfinding } from './algorithms/runPathfinding'
 import { ActionBar } from './components/ActionBar'
 import { Controls } from './components/Controls'
 import { Grid } from './components/Grid'
+import { SampleMaps } from './components/SampleMaps'
 import { Stats } from './components/Stats'
 import { toCellId } from './grid/cellId'
 import { createEmptyMap, moveGoal, moveStart, resizeMap, setWall, type Tool } from './grid/editMap'
-import { sampleMap } from './grid/sampleMap'
+import { sampleMaps } from './grid/sampleMaps'
 import type { AlgorithmName, GridMap, Position } from './grid/types'
 import { useAnimationController } from './hooks/useAnimationController'
 
@@ -31,7 +32,7 @@ const speeds = [
 ]
 
 function App() {
-    const [map, setMap] = useState(sampleMap)
+    const [map, setMap] = useState(sampleMaps[0].map)
     const [algorithm, setAlgorithm] = useState<AlgorithmName>('bfs')
     const [tool, setTool] = useState<Tool>('wall')
     const [isDrawing, setIsDrawing] = useState(false)
@@ -119,10 +120,10 @@ function App() {
                 onResume={playback.resume}
                 onReset={playback.reset}
                 onClear={() => changeMap(createEmptyMap(rows, cols))}
-                onSampleMap={() => changeMap(sampleMap)}
                 onSpeedChange={setSpeed}
             />
             <p className="hint">{hints[tool]}</p>
+            <SampleMaps current={map} onSelect={changeMap} />
         </div>
     )
 }

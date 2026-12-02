@@ -8,7 +8,6 @@ type ActionBarProps = {
     onResume: () => void
     onReset: () => void
     onClear: () => void
-    onSampleMap: () => void
     onSpeedChange: (speed: number) => void
 }
 
@@ -35,7 +34,6 @@ export function ActionBar(props: ActionBarProps) {
             </label>
             <span className="divider" />
             <button className="button" onClick={props.onClear}>Clear</button>
-            <button className="button" onClick={props.onSampleMap}>Sample Map</button>
         </div>
     )
 }
