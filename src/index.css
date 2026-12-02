@@ -42,6 +42,46 @@ body {
     border-radius: 12px;
 }
 
+.main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.stats {
+    width: 240px;
+    background: #0a0f3c;
+    border: 1px solid #2a2f6b;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+}
+
+.stats-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #1a1f55;
+}
+
+.no-path {
+    color: #f87171;
+    font-weight: bold;
+}
+
+.note {
+    margin: 12px 0 0;
+    line-height: 1.4;
+}
+
 .controls {
     display: flex;
     align-items: center;

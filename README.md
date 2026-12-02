@@ -2,7 +2,7 @@
 
 PathLab is a web application that demonstrates the behavior of graph search and shortest-path algorithms on an interactive grid-based map: **BFS, DFS, Dijkstra and A\***.
 
-> **Work In Progress.** All four algorithms are done and tested, along with one function that checks the input and runs the chosen algorithm, and the playback logic behind run, pause, resume and reset. The user interface comes next.
+> **Work In Progress.** The app already works in the browser: you can draw a map, run any of the four algorithms and watch the search step by step, with the results shown next to the grid. Browser tests, documentation and a live demo come next.
 
 ## Planned Features
 
@@ -22,8 +22,8 @@ PathLab is a web application that demonstrates the behavior of graph search and 
 - [x] Dijkstra and A\*
 - [x] One entry point that checks the input and runs the chosen algorithm
 - [x] Playback state: run, pause, resume and reset
-- [ ] Interactive grid editor
-- [ ] Controls, speed and results panel
+- [x] Interactive grid editor
+- [x] Controls, speed and results panel
 - [ ] Documentation and screenshots
 - [ ] Live demo and v1.0.0 release
 
@@ -43,10 +43,12 @@ npm run lint     # check the code style
 ## Project Structure
 
 ```text
-src/grid/        grid types, map parsing, neighbor search and path rebuilding
+src/grid/        grid types, map parsing and editing, neighbor search and path rebuilding
 src/structures/  queue, stack and min-heap
 src/algorithms/  search algorithms and the function that runs them
 src/playback/    playback state for run, pause, resume and reset
+src/hooks/       the timer that moves the playback forward
+src/components/  grid, controls and results panel
 tests/           unit tests
 ```
 

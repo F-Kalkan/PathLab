@@ -1,3 +1,4 @@
+import { algorithmInfo, algorithmNames } from '../algorithms/algorithmInfo'
 import type { Tool } from '../grid/editMap'
 import type { AlgorithmName } from '../grid/types'
 
@@ -10,13 +11,6 @@ type ControlsProps = {
     onToolChange: (tool: Tool) => void
     onSizeChange: (rows: number, cols: number) => void
 }
-
-const algorithms: { value: AlgorithmName; label: string }[] = [
-    { value: 'bfs', label: 'BFS' },
-    { value: 'dfs', label: 'DFS' },
-    { value: 'dijkstra', label: 'Dijkstra' },
-    { value: 'astar', label: 'A*' },
-]
 
 const tools: { value: Tool; label: string }[] = [
     { value: 'wall', label: 'Wall' },
@@ -37,7 +31,7 @@ export function Controls({ algorithm, tool, rows, cols, onAlgorithmChange, onToo
                         value={algorithm}
                         onChange={e => onAlgorithmChange(e.target.value as AlgorithmName)}
                     >
-                        {algorithms.map(a => <option key={a.value} value={a.value}>{a.label}</option>)}
+                        {algorithmNames.map(name => <option key={name} value={name}>{algorithmInfo[name].label}</option>)}
                     </select>
                 </label>
             </div>

@@ -3,6 +3,7 @@ import { runPathfinding } from './algorithms/runPathfinding'
 import { ActionBar } from './components/ActionBar'
 import { Controls } from './components/Controls'
 import { Grid } from './components/Grid'
+import { Stats } from './components/Stats'
 import { toCellId } from './grid/cellId'
 import { createEmptyMap, moveGoal, moveStart, resizeMap, setWall, type Tool } from './grid/editMap'
 import { sampleMap } from './grid/sampleMap'
@@ -92,17 +93,20 @@ function App() {
                 onToolChange={setTool}
                 onSizeChange={(newRows, newCols) => changeMap(resizeMap(map, newRows, newCols))}
             />
-            <div className="frame">
-                <Grid
-                    grid={map.grid}
-                    start={map.start}
-                    goal={map.goal}
-                    visited={visited}
-                    path={path}
-                    onCellMouseDown={handleCellMouseDown}
-                    onCellMouseEnter={handleCellMouseEnter}
-                    onStopDrawing={() => setIsDrawing(false)}
-                />
+            <div className="main">
+                <div className="frame">
+                    <Grid
+                        grid={map.grid}
+                        start={map.start}
+                        goal={map.goal}
+                        visited={visited}
+                        path={path}
+                        onCellMouseDown={handleCellMouseDown}
+                        onCellMouseEnter={handleCellMouseEnter}
+                        onStopDrawing={() => setIsDrawing(false)}
+                    />
+                </div>
+                <Stats algorithm={algorithm} playback={playback.state} />
             </div>
             <ActionBar
                 status={playback.state.status}
