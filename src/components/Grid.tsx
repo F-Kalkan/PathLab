@@ -12,14 +12,19 @@ type GridProps = {
     grid: GridCell[][]
     start: Position
     goal: Position
+    onCellClick: (position: Position) => void
 }
 
-export function Grid({ grid, start, goal }: GridProps) {
+export function Grid({ grid, start, goal, onCellClick }: GridProps) {
     return (
         <div className="grid" style={{ gridTemplateColumns: `repeat(${grid[0].length}, 28px)` }}>
             {grid.map(row =>
                 row.map(cell => (
-                    <Cell key={`${cell.row},${cell.col}`} kind={cellKind(cell, start, goal)} />
+                    <Cell
+                        key={`${cell.row},${cell.col}`}
+                        kind={cellKind(cell, start, goal)}
+                        onClick={() => onCellClick({ row: cell.row, col: cell.col })}
+                    />
                 ))
             )}
         </div>

@@ -12,15 +12,23 @@ export function createGrid(rows: number, cols: number, walls: Position[] = []): 
         for (let c = 0; c < cols; c++) {
             line.push({ row: r, col: c, isWall: false })
         }
-        
+
         grid.push(line)
     }
-    
+
     for (const wall of walls) {
         if (isOutside(grid, wall)) throw new Error('Wall is outside the grid')
         grid[wall.row][wall.col].isWall = true
     }
 
     return grid
+}
+
+export function toggleWall(grid: Grid, position: Position): Grid {
+    return grid.map(row =>
+        row.map(cell =>
+            cell.row === position.row && cell.col === position.col ? { ...cell, isWall: !cell.isWall } : cell
+        )
+    )
 }
 

@@ -1,14 +1,36 @@
+body {
+    margin: 0;
+    background: #00022E;
+    color: #bbbbbb;
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .cell {
     width: 28px;
     height: 28px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #00022E;
+    cursor: pointer;
 }
 
 .wall { background: #1f2937; }
 .start { background: #16a34a; }
 .goal { background: #dc2626; }
-.empty { background: #ffffff; }
+.empty { background: #bbbbbb; }
 
 .grid {
     display: grid;
 }
+
+.frame {
+    background: #0a0f3c;
+    padding: 16px;
+    border: 1px solid #2a2f6b;
+    border-radius: 12px;
+}
+
