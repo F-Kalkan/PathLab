@@ -1,12 +1,22 @@
 import type { Tool } from '../grid/editMap'
+import type { AlgorithmName } from '../grid/types'
 
 type ControlsProps = {
+    algorithm: AlgorithmName
     tool: Tool
     rows: number
     cols: number
+    onAlgorithmChange: (algorithm: AlgorithmName) => void
     onToolChange: (tool: Tool) => void
     onSizeChange: (rows: number, cols: number) => void
 }
+
+const algorithms: { value: AlgorithmName; label: string }[] = [
+    { value: 'bfs', label: 'BFS' },
+    { value: 'dfs', label: 'DFS' },
+    { value: 'dijkstra', label: 'Dijkstra' },
+    { value: 'astar', label: 'A*' },
+]
 
 const tools: { value: Tool; label: string }[] = [
     { value: 'wall', label: 'Wall' },
@@ -16,9 +26,21 @@ const tools: { value: Tool; label: string }[] = [
 
 const sizes = [10, 15, 20, 25, 30, 35, 40]
 
-export function Controls({ tool, rows, cols, onToolChange, onSizeChange }: ControlsProps) {
+export function Controls({ algorithm, tool, rows, cols, onAlgorithmChange, onToolChange, onSizeChange }: ControlsProps) {
     return (
         <div className="controls">
+            <div className="group">
+                <label className="label">
+                    Algorithm
+                    <select
+                        className="select"
+                        value={algorithm}
+                        onChange={e => onAlgorithmChange(e.target.value as AlgorithmName)}
+                    >
+                        {algorithms.map(a => <option key={a.value} value={a.value}>{a.label}</option>)}
+                    </select>
+                </label>
+            </div>
             <div className="group">
                 <span className="label">Tool</span>
                 {tools.map(t => (

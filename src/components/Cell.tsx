@@ -1,4 +1,4 @@
-export type CellKind = 'empty' | 'wall' | 'start' | 'goal'
+export type CellKind = 'empty' | 'wall' | 'start' | 'goal' | 'visited' | 'path'
 
 type CellProps = {
     kind: CellKind

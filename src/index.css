@@ -27,6 +27,8 @@ body {
 .start { background: #16a34a; }
 .goal { background: #dc2626; }
 .empty { background: #bbbbbb; }
+.visited { background: #7dd3fc; }
+.path { background: #facc15; }
 
 .grid {
     display: grid;
@@ -83,6 +85,12 @@ body {
 .button:hover,
 .select:hover {
     border-color: #4b5199;
+}
+
+.button.primary {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #16a34a;
 }
 
 .button.active {
