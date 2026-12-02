@@ -1,22 +1,10 @@
 import { useState } from 'react'
+import { ActionBar } from './components/ActionBar'
 import { Controls } from './components/Controls'
 import { Grid } from './components/Grid'
-import { moveGoal, moveStart, setWall, type Tool } from './grid/editMap'
-import { parseMap } from './grid/parseMap'
+import { createEmptyMap, moveGoal, moveStart, resizeMap, setWall, type Tool } from './grid/editMap'
+import { sampleMap } from './grid/sampleMap'
 import type { Position } from './grid/types'
-
-const sampleMap = parseMap(`
-        S........#...#.##...
-        ..#.............#...
-        .....#...#......#...
-        ...#....#...#.#...#.
-        #..#....#...##...#..
-        ...##...#..#...###..
-        .#....#.....#.......
-        ...#..............#.
-        ..#...#.##.#...#..#.
-        #....#.......###...G
-    `)
 
 const hints: Record<Tool, string> = {
     wall: 'Click an empty cell to add a wall, or a wall to remove it. Drag to draw more.',
@@ -29,6 +17,9 @@ function App() {
     const [tool, setTool] = useState<Tool>('wall')
     const [isDrawing, setIsDrawing] = useState(false)
     const [wallValue, setWallValue] = useState(true)
+
+    const rows = map.grid.length
+    const cols = map.grid[0].length
 
     function applyTool(position: Position, newWallValue: boolean) {
         if (tool === 'wall') setMap(current => setWall(current, position, newWallValue))
@@ -48,10 +39,28 @@ function App() {
         applyTool(position, wallValue)
     }
 
+    function handleSizeChange(newRows: number, newCols: number) {
+        setMap(resizeMap(map, newRows, newCols))
+    }
+
+    function handleClear() {
+        setMap(createEmptyMap(rows, cols))
+    }
+
+    function handleSampleMap() {
+        setMap(sampleMap)
+    }
+
     return (
         <div className="app">
             <h1>PathLab</h1>
-            <Controls tool={tool} onToolChange={setTool} />
+            <Controls
+                tool={tool}
+                rows={rows}
+                cols={cols}
+                onToolChange={setTool}
+                onSizeChange={handleSizeChange}
+            />
             <div className="frame">
                 <Grid
                     grid={map.grid}
@@ -62,6 +71,7 @@ function App() {
                     onStopDrawing={() => setIsDrawing(false)}
                 />
             </div>
+            <ActionBar onClear={handleClear} onSampleMap={handleSampleMap} />
             <p className="hint">{hints[tool]}</p>
         </div>
     )

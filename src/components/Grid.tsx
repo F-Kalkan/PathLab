@@ -9,6 +9,10 @@ function cellKind(cell: GridCell, start: Position, goal: Position): CellKind {
     return 'empty'
 }
 
+function cellSize(rows: number, cols: number): number {
+    return Math.min(28, Math.floor(640 / Math.max(rows, cols)))
+}
+
 type GridProps = {
     grid: GridCell[][]
     start: Position
@@ -19,10 +23,12 @@ type GridProps = {
 }
 
 export function Grid({ grid, start, goal, onCellMouseDown, onCellMouseEnter, onStopDrawing }: GridProps) {
+    const size = cellSize(grid.length, grid[0].length)
+
     return (
         <div
             className="grid"
-            style={{ gridTemplateColumns: `repeat(${grid[0].length}, 28px)` }}
+            style={{ gridTemplateColumns: `repeat(${grid[0].length}, ${size}px)`, gridAutoRows: `${size}px` }}
             onMouseUp={onStopDrawing}
             onMouseLeave={onStopDrawing}
         >

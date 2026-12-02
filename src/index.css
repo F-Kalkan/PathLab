@@ -13,8 +13,6 @@ body {
 
 .cell {
     box-sizing: border-box;
-    width: 28px;
-    height: 28px;
     border: 1px solid #00022E;
     cursor: pointer;
     display: flex;
@@ -45,8 +43,20 @@ body {
 .controls {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 32px;
     margin-bottom: 16px;
+}
+
+.group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
 }
 
 .label {
@@ -54,7 +64,8 @@ body {
     margin-right: 4px;
 }
 
-.tool {
+.button,
+.select {
     background: #0a0f3c;
     color: #bbbbbb;
     border: 1px solid #2a2f6b;
@@ -64,11 +75,17 @@ body {
     cursor: pointer;
 }
 
-.tool:hover {
+.select {
+    margin-left: 8px;
+    padding: 5px 8px;
+}
+
+.button:hover,
+.select:hover {
     border-color: #4b5199;
 }
 
-.tool.active {
+.button.active {
     background: #2a2f6b;
     color: #ffffff;
     border-color: #4b5199;
