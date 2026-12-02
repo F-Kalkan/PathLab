@@ -6,7 +6,8 @@ import { Grid } from './components/Grid'
 import { toCellId } from './grid/cellId'
 import { createEmptyMap, moveGoal, moveStart, resizeMap, setWall, type Tool } from './grid/editMap'
 import { sampleMap } from './grid/sampleMap'
-import type { AlgorithmName, GridMap, Position, SearchResult } from './grid/types'
+import type { AlgorithmName, GridMap, Position } from './grid/types'
+import { useAnimationController } from './hooks/useAnimationController'
 
 const hints: Record<Tool, string> = {
     wall: 'Click an empty cell to add a wall, or a wall to remove it. Drag to draw more.',
@@ -14,29 +15,48 @@ const hints: Record<Tool, string> = {
     goal: 'Click a cell to move the goal.',
 }
 
+// Speed 1 to 10: milliseconds between two timer ticks and how many steps each tick moves
+const speeds = [
+    { delay: 200, steps: 1 },
+    { delay: 120, steps: 1 },
+    { delay: 80, steps: 1 },
+    { delay: 50, steps: 1 },
+    { delay: 30, steps: 1 },
+    { delay: 20, steps: 1 },
+    { delay: 20, steps: 2 },
+    { delay: 20, steps: 4 },
+    { delay: 20, steps: 8 },
+    { delay: 20, steps: 16 },
+]
+
 function App() {
     const [map, setMap] = useState(sampleMap)
     const [algorithm, setAlgorithm] = useState<AlgorithmName>('bfs')
-    const [result, setResult] = useState<SearchResult | null>(null)
     const [tool, setTool] = useState<Tool>('wall')
     const [isDrawing, setIsDrawing] = useState(false)
     const [wallValue, setWallValue] = useState(true)
+    const [speed, setSpeed] = useState(5)
+    const playback = useAnimationController(speeds[speed - 1].delay, speeds[speed - 1].steps)
 
     const rows = map.grid.length
     const cols = map.grid[0].length
-    const visited = new Set(result ? result.visitedOrder.map(toCellId) : [])
-    const path = new Set(result ? result.path.map(toCellId) : [])
+
+    const { result, step } = playback.state
+    const visitedCount = result ? Math.min(step, result.visitedOrder.length) : 0
+    const pathCount = result ? Math.max(0, step - result.visitedOrder.length) : 0
+    const visited = new Set(result ? result.visitedOrder.slice(0, visitedCount).map(toCellId) : [])
+    const path = new Set(result ? result.path.slice(0, pathCount).map(toCellId) : [])
 
     function changeMap(newMap: GridMap) {
         setMap(newMap)
-        setResult(null)
+        playback.cancel()
     }
 
     function applyTool(position: Position, newWallValue: boolean) {
         if (tool === 'wall') setMap(current => setWall(current, position, newWallValue))
         if (tool === 'start') setMap(current => moveStart(current, position))
         if (tool === 'goal') setMap(current => moveGoal(current, position))
-        setResult(null)
+        playback.cancel()
     }
 
     function handleCellMouseDown(position: Position) {
@@ -53,11 +73,11 @@ function App() {
 
     function handleAlgorithmChange(newAlgorithm: AlgorithmName) {
         setAlgorithm(newAlgorithm)
-        setResult(null)
+        playback.cancel()
     }
 
     function handleRun() {
-        setResult(runPathfinding(algorithm, map.grid, map.start, map.goal))
+        playback.run(runPathfinding(algorithm, map.grid, map.start, map.goal))
     }
 
     return (
@@ -85,9 +105,15 @@ function App() {
                 />
             </div>
             <ActionBar
+                status={playback.state.status}
+                speed={speed}
                 onRun={handleRun}
+                onPause={playback.pause}
+                onResume={playback.resume}
+                onReset={playback.reset}
                 onClear={() => changeMap(createEmptyMap(rows, cols))}
                 onSampleMap={() => changeMap(sampleMap)}
+                onSpeedChange={setSpeed}
             />
             <p className="hint">{hints[tool]}</p>
         </div>
