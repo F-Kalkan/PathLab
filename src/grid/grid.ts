@@ -24,6 +24,10 @@ export function createGrid(rows: number, cols: number, walls: Position[] = []): 
     return grid
 }
 
+export function isSamePosition(a: Position, b: Position): boolean {
+    return a.row === b.row && a.col === b.col
+}
+
 export function toggleWall(grid: Grid, position: Position): Grid {
     return grid.map(row =>
         row.map(cell =>

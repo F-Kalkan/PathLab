@@ -11,6 +11,12 @@ export type GridCell = {
 
 export type Grid = GridCell[][]
 
+export type GridMap = {
+    grid: Grid
+    start: Position
+    goal: Position
+}
+
 export type AlgorithmName = 'bfs' | 'dfs' | 'dijkstra' | 'astar'
 
 export type SearchResult = {

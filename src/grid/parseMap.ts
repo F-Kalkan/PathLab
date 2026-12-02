@@ -1,13 +1,7 @@
 import { createGrid } from './grid'
-import type { Grid, Position } from './types'
+import type { GridMap, Position } from './types'
 
-export type ParsedMap = {
-    grid: Grid
-    start: Position
-    goal: Position
-}
-
-export function parseMap(text: string): ParsedMap {
+export function parseMap(text: string): GridMap {
     const lines = text.trim().split('\n').map(line => line.trim())
     const rows = lines.length
     const cols = lines[0].length
