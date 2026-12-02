@@ -7,6 +7,15 @@ type StatsProps = {
     playback: PlaybackState
 }
 
+const legend = [
+    { kind: 'start', label: 'Start' },
+    { kind: 'goal', label: 'Goal' },
+    { kind: 'empty', label: 'Empty' },
+    { kind: 'wall', label: 'Wall' },
+    { kind: 'visited', label: 'Visited' },
+    { kind: 'path', label: 'Path' },
+]
+
 function statusText(playback: PlaybackState): string {
     switch (playback.status) {
         case 'idle': return 'Ready'
@@ -23,6 +32,7 @@ export function Stats({ algorithm, playback }: StatsProps) {
     const pathLength = isFinished && result.found ? result.pathLength : null
     const pathCost = isFinished ? result.pathCost : null
     const noPath = isFinished && !result.found
+    const found = isFinished && result.found
 
     return (
         <div className="stats">
@@ -45,9 +55,17 @@ export function Stats({ algorithm, playback }: StatsProps) {
             </div>
             <div className="stat">
                 <span>Status</span>
-                <span className={noPath ? 'no-path' : ''}>{statusText(playback)}</span>
+                <span className={noPath ? 'no-path' : found ? 'found' : ''}>{statusText(playback)}</span>
             </div>
             <p className="note">{algorithmInfo[algorithm].note}</p>
+            <div className="legend">
+                {legend.map(item => (
+                    <span key={item.kind}>
+                        <span className={`swatch ${item.kind}`} />
+                        {item.label}
+                    </span>
+                ))}
+            </div>
         </div>
     )
 }

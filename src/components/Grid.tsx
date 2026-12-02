@@ -14,8 +14,10 @@ type GridProps = {
     onStopDrawing: () => void
 }
 
+// The grid stays within 640 pixels, with a 2 pixel gap between cells
 function cellSize(rows: number, cols: number): number {
-    return Math.min(28, Math.floor(640 / Math.max(rows, cols)))
+    const count = Math.max(rows, cols)
+    return Math.min(28, Math.floor((640 - 2 * (count - 1)) / count))
 }
 
 export function Grid({ grid, start, goal, visited, path, onCellMouseDown, onCellMouseEnter, onStopDrawing }: GridProps) {

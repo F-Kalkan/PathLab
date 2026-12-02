@@ -83,7 +83,10 @@ function App() {
 
     return (
         <div className="app">
-            <h1>PathLab</h1>
+            <header className="header">
+                <h1>PathLab</h1>
+                <p className="tagline">Watch BFS, DFS, Dijkstra and A* search a grid, one step at a time.</p>
+            </header>
             <Controls
                 algorithm={algorithm}
                 tool={tool}
@@ -94,7 +97,7 @@ function App() {
                 onSizeChange={(newRows, newCols) => changeMap(resizeMap(map, newRows, newCols))}
             />
             <div className="main">
-                <div className="frame">
+                <div className="board">
                     <Grid
                         grid={map.grid}
                         start={map.start}
