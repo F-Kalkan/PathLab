@@ -8,11 +8,17 @@ type SampleMapsProps = {
     onSelect: (map: GridMap) => void
 }
 
-// A small picture of the map, at most 220 x 120 pixels with a 1 pixel gap between cells
+// The largest cell size that keeps the picture within 190 x 120 pixels
+function fitCell(rows: number, cols: number, gap: number): number {
+    return Math.min(Math.floor((190 - gap * (cols - 1)) / cols), Math.floor((120 - gap * (rows - 1)) / rows))
+}
+
+// A small picture of the map. Big maps drop the gap between cells so the cells do not get too small
 function Preview({ map }: { map: GridMap }) {
     const rows = map.grid.length
     const cols = map.grid[0].length
-    const size = Math.min(Math.floor((220 - (cols - 1)) / cols), Math.floor((120 - (rows - 1)) / rows))
+    const gap = fitCell(rows, cols, 1) >= 5 ? 1 : 0
+    const size = fitCell(rows, cols, gap)
 
     function kind(cell: GridCell): string {
         if (isSamePosition(cell, map.start)) return 'start'
@@ -21,7 +27,7 @@ function Preview({ map }: { map: GridMap }) {
     }
 
     return (
-        <div className="preview" style={{ gridTemplateColumns: `repeat(${cols}, ${size}px)`, gridAutoRows: `${size}px` }}>
+        <div className="preview" style={{ gridTemplateColumns: `repeat(${cols}, ${size}px)`, gridAutoRows: `${size}px`, gap: `${gap}px` }}>
             {map.grid.map(row => row.map(cell => <span key={toCellId(cell)} className={kind(cell)} />))}
         </div>
     )

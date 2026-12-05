@@ -257,9 +257,8 @@ body {
 }
 
 .sample-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(4, 220px);
     gap: 16px;
 }
 
@@ -267,11 +266,12 @@ body {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    width: 250px;
+    box-sizing: border-box;
+    width: 220px;
     background: var(--panel);
     border: 1px solid var(--panel-border);
     border-radius: 16px;
-    padding: 14px;
+    padding: 12px;
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -295,7 +295,6 @@ body {
 
 .preview {
     display: grid;
-    gap: 1px;
 }
 
 .preview span {

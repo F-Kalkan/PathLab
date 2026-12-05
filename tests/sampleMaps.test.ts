@@ -23,8 +23,8 @@ test('every sample map has a size the Rows and Columns menus offer', () => {
 })
 
 // Test 2
-test('on Maze, DFS finds a longer path than BFS', () => {
-    expect(run('Maze', 'dfs').pathLength).toBeGreaterThan(run('Maze', 'bfs').pathLength)
+test('on Scattered walls, DFS finds a longer path than BFS', () => {
+    expect(run('Scattered walls', 'dfs').pathLength).toBeGreaterThan(run('Scattered walls', 'bfs').pathLength)
 })
 
 // Test 3
@@ -40,4 +40,14 @@ test('on Locked goal, no algorithm finds a path', () => {
     for (const algorithm of algorithmNames) {
         expect(run('Locked goal', algorithm).found).toBe(false)
     }
+})
+
+// Test 5
+test('on Maze, A* visits fewer cells than BFS for the same path, and DFS finds a longer path', () => {
+    const bfs = run('Maze', 'bfs')
+    const astar = run('Maze', 'astar')
+    const dfs = run('Maze', 'dfs')
+    expect(astar.pathLength).toBe(bfs.pathLength)
+    expect(astar.visitedOrder.length).toBeLessThan(bfs.visitedOrder.length)
+    expect(dfs.pathLength).toBeGreaterThan(bfs.pathLength)
 })

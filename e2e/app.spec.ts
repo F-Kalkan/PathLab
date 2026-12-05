@@ -23,6 +23,8 @@ async function drag(page: Page, from: Locator, to: Locator) {
 // Test 1
 test('draw a wall, erase one cell of it, run BFS and see the shortest path', async ({ page }) => {
     await page.goto('/')
+    await page.getByLabel('Rows').selectOption('10')
+    await page.getByLabel('Columns').selectOption('20')
     await page.getByRole('button', { name: 'Clear', exact: true }).click()
     await expect(page.locator('.cell.wall')).toHaveCount(0)
 

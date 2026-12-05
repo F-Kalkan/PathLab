@@ -37,7 +37,7 @@ function App() {
     const [tool, setTool] = useState<Tool>('wall')
     const [isDrawing, setIsDrawing] = useState(false)
     const [wallValue, setWallValue] = useState(true)
-    const [speed, setSpeed] = useState(5)
+    const [speed, setSpeed] = useState(8)
     const playback = useAnimationController(speeds[speed - 1].delay, speeds[speed - 1].steps)
 
     const rows = map.grid.length
