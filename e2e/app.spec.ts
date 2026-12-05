@@ -95,3 +95,22 @@ test('the algorithm menu works with the mouse and the keyboard', async ({ page }
     await expect(page.getByRole('listbox')).toHaveCount(0)
     await expect(page.locator('.cell.wall')).toHaveCount(walls)
 })
+
+// Test 4
+test('the theme follows the system first, then the saved choice', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('/')
+    const html = page.locator('html')
+    const darkTheme = page.getByRole('switch', { name: 'Dark theme' })
+    await expect(html).toHaveAttribute('data-theme', 'dark')
+    await expect(darkTheme).toBeChecked()
+
+    await darkTheme.click()
+    await expect(html).toHaveAttribute('data-theme', 'light')
+    await expect(darkTheme).not.toBeChecked()
+
+    // The saved choice wins over the dark system setting
+    await page.reload()
+    await expect(html).toHaveAttribute('data-theme', 'light')
+    await expect(darkTheme).not.toBeChecked()
+})

@@ -4,12 +4,14 @@ import { ActionBar } from './components/ActionBar'
 import { Controls } from './components/Controls'
 import { Grid } from './components/Grid'
 import { SampleMaps } from './components/SampleMaps'
+import { Settings } from './components/Settings'
 import { Stats } from './components/Stats'
 import { toCellId } from './grid/cellId'
 import { createEmptyMap, moveGoal, moveStart, resizeMap, setWall, type Tool } from './grid/editMap'
 import { sampleMaps } from './grid/sampleMaps'
 import type { AlgorithmName, GridMap, Position } from './grid/types'
 import { useAnimationController } from './hooks/useAnimationController'
+import { useTheme } from './hooks/useTheme'
 
 const hints: Record<Tool, string> = {
     wall: 'Click an empty cell to add a wall, or a wall to remove it. Drag to draw more.',
@@ -39,6 +41,7 @@ function App() {
     const [wallValue, setWallValue] = useState(true)
     const [speed, setSpeed] = useState(8)
     const playback = useAnimationController(speeds[speed - 1].delay, speeds[speed - 1].steps)
+    const { theme, toggleTheme } = useTheme()
 
     const rows = map.grid.length
     const cols = map.grid[0].length
@@ -88,16 +91,18 @@ function App() {
                 <h1>PathLab</h1>
                 <p className="tagline">Watch BFS, DFS, Dijkstra and A* search a grid, one step at a time.</p>
             </header>
-            <Controls
-                algorithm={algorithm}
-                tool={tool}
-                rows={rows}
-                cols={cols}
-                onAlgorithmChange={handleAlgorithmChange}
-                onToolChange={setTool}
-                onSizeChange={(newRows, newCols) => changeMap(resizeMap(map, newRows, newCols))}
-            />
+            {/* Two columns: the map with its bars on the left, the settings and the results on the right */}
             <div className="main">
+                <Controls
+                    algorithm={algorithm}
+                    tool={tool}
+                    rows={rows}
+                    cols={cols}
+                    onAlgorithmChange={handleAlgorithmChange}
+                    onToolChange={setTool}
+                    onSizeChange={(newRows, newCols) => changeMap(resizeMap(map, newRows, newCols))}
+                />
+                <Settings theme={theme} onToggleTheme={toggleTheme} />
                 <div className="board">
                     <Grid
                         grid={map.grid}
@@ -111,17 +116,17 @@ function App() {
                     />
                 </div>
                 <Stats algorithm={algorithm} playback={playback.state} />
+                <ActionBar
+                    status={playback.state.status}
+                    speed={speed}
+                    onRun={handleRun}
+                    onPause={playback.pause}
+                    onResume={playback.resume}
+                    onReset={playback.reset}
+                    onClear={() => changeMap(createEmptyMap(rows, cols))}
+                    onSpeedChange={setSpeed}
+                />
             </div>
-            <ActionBar
-                status={playback.state.status}
-                speed={speed}
-                onRun={handleRun}
-                onPause={playback.pause}
-                onResume={playback.resume}
-                onReset={playback.reset}
-                onClear={() => changeMap(createEmptyMap(rows, cols))}
-                onSpeedChange={setSpeed}
-            />
             <p className="hint">{hints[tool]}</p>
             <SampleMaps current={map} onSelect={changeMap} />
         </div>

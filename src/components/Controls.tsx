@@ -25,7 +25,7 @@ const sizeOptions = [10, 15, 20, 25, 30, 35, 40].map(size => ({ value: size, lab
 
 export function Controls({ algorithm, tool, rows, cols, onAlgorithmChange, onToolChange, onSizeChange }: ControlsProps) {
     return (
-        <div className="toolbar">
+        <div className="toolbar controls">
             <Dropdown label="Algorithm" value={algorithm} options={algorithmOptions} onChange={onAlgorithmChange} />
             <span className="divider" />
             <div className="segmented">
