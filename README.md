@@ -2,7 +2,11 @@
 
 PathLab is a web application that demonstrates the behavior of graph search and shortest-path algorithms on an interactive grid-based map: **BFS, DFS, Dijkstra and A\***.
 
-> **Work In Progress.** The app already works in the browser: you can draw a map, run any of the four algorithms and watch the search step by step, with the results shown next to the grid. Documentation and a live demo come next.
+## Live Demo
+
+[Open PathLab](https://f-kalkan.github.io/pathlab/)
+
+> **Work In Progress.** The app already works in the browser: you can draw a map, run any of the four algorithms and watch the search step by step, with the results shown next to the grid. Documentation and the v1.0.0 release come next.
 
 ## Planned Features
 
@@ -25,8 +29,9 @@ PathLab is a web application that demonstrates the behavior of graph search and 
 - [x] Interactive grid editor
 - [x] Controls, speed and results panel
 - [x] Browser tests for drawing walls, running a search and the no path case
+- [x] Live demo on GitHub Pages
 - [ ] Documentation and screenshots
-- [ ] Live demo and v1.0.0 release
+- [ ] v1.0.0 release
 
 ## Tech Stack
 
