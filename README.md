@@ -59,6 +59,11 @@ npm run lint     # check the code style
 - 2 browser tests (Playwright) draw walls, run a search and read the results panel, including the "No path found" case.
 - GitHub Actions runs all of them on every push, and only puts a new version of the site online when they pass.
 
+## Documentation
+
+- [Requirements](docs/requirements.md): what v1 does, the search rules and a use case diagram
+- [Architecture](docs/architecture.md): how the code is built and why, with sequence, class, activity and state diagrams
+
 ## Project Structure
 
 ```text
@@ -70,7 +75,7 @@ src/hooks/       the timer that moves the playback forward
 src/components/  grid, controls, results panel and sample maps
 tests/           unit tests
 e2e/             browser tests
-docs/            demo GIF
+docs/            requirements, architecture and the demo GIF
 ```
 
 ## License
