@@ -4,7 +4,7 @@ PathLab is a web application that demonstrates the behavior of graph search and 
 
 ## Live Demo
 
-[Open PathLab](https://f-kalkan.github.io/pathlab/)
+[Open PathLab](https://f-kalkan.github.io/PathLab/)
 
 ![A* finding the shortest path through the 30×40 Maze sample map](docs/screenshots/demo.gif)
 

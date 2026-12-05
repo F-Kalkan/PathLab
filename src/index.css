@@ -73,14 +73,85 @@ body {
     color: var(--muted);
 }
 
-.select {
+.dropdown {
+    position: relative;
+}
+
+/* Puts the open list and its button above the backdrop */
+.dropdown.open {
+    z-index: 10;
+}
+
+.dropdown-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+}
+
+.dropdown-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     background: var(--control);
     color: var(--text-strong);
-    border: none;
-    border-radius: 999px;
-    padding: 5px 10px;
-    font: inherit;
+    border-radius: 14px;
+    padding: 5px 10px 5px 12px;
     cursor: pointer;
+    user-select: none;
+}
+
+.dropdown-button:hover {
+    background: var(--control-hover);
+}
+
+.dropdown-button:focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 2px;
+}
+
+/* When open, the button and the list look like one box */
+.dropdown.open .dropdown-button {
+    background: var(--control);
+    border-radius: 14px 14px 0 0;
+}
+
+.chevron {
+    color: var(--muted);
+    transition: transform 0.15s;
+}
+
+.dropdown.open .chevron {
+    transform: rotate(180deg);
+}
+
+.dropdown-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: var(--control);
+    border-top: 1px solid var(--panel-border);
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.dropdown-option {
+    padding: 5px 12px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.dropdown-option.active {
+    background: var(--control-hover);
+    color: var(--text-strong);
+}
+
+.dropdown-option[aria-selected='true'] {
+    font-weight: 600;
 }
 
 .segmented {

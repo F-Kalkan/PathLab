@@ -1,6 +1,7 @@
 import { algorithmInfo, algorithmNames } from '../algorithms/algorithmInfo'
 import type { Tool } from '../grid/editMap'
 import type { AlgorithmName } from '../grid/types'
+import { Dropdown } from './Dropdown'
 
 type ControlsProps = {
     algorithm: AlgorithmName
@@ -18,21 +19,14 @@ const tools: { value: Tool; label: string }[] = [
     { value: 'goal', label: 'Goal' },
 ]
 
-const sizes = [10, 15, 20, 25, 30, 35, 40]
+const algorithmOptions = algorithmNames.map(name => ({ value: name, label: algorithmInfo[name].label }))
+
+const sizeOptions = [10, 15, 20, 25, 30, 35, 40].map(size => ({ value: size, label: String(size) }))
 
 export function Controls({ algorithm, tool, rows, cols, onAlgorithmChange, onToolChange, onSizeChange }: ControlsProps) {
     return (
         <div className="toolbar">
-            <label className="label">
-                Algorithm
-                <select
-                    className="select"
-                    value={algorithm}
-                    onChange={e => onAlgorithmChange(e.target.value as AlgorithmName)}
-                >
-                    {algorithmNames.map(name => <option key={name} value={name}>{algorithmInfo[name].label}</option>)}
-                </select>
-            </label>
+            <Dropdown label="Algorithm" value={algorithm} options={algorithmOptions} onChange={onAlgorithmChange} />
             <span className="divider" />
             <div className="segmented">
                 {tools.map(t => (
@@ -46,18 +40,8 @@ export function Controls({ algorithm, tool, rows, cols, onAlgorithmChange, onToo
                 ))}
             </div>
             <span className="divider" />
-            <label className="label">
-                Rows
-                <select className="select" value={rows} onChange={e => onSizeChange(Number(e.target.value), cols)}>
-                    {sizes.map(size => <option key={size} value={size}>{size}</option>)}
-                </select>
-            </label>
-            <label className="label">
-                Columns
-                <select className="select" value={cols} onChange={e => onSizeChange(rows, Number(e.target.value))}>
-                    {sizes.map(size => <option key={size} value={size}>{size}</option>)}
-                </select>
-            </label>
+            <Dropdown label="Rows" value={rows} options={sizeOptions} onChange={newRows => onSizeChange(newRows, cols)} />
+            <Dropdown label="Columns" value={cols} options={sizeOptions} onChange={newCols => onSizeChange(rows, newCols)} />
         </div>
     )
 }

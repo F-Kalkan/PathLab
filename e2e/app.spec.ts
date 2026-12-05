@@ -10,6 +10,12 @@ function stat(page: Page, label: string): Locator {
     return page.locator('.stat', { hasText: label }).locator('span').last()
 }
 
+// Opens the menu with this label and clicks one of its options
+async function choose(page: Page, label: string, option: string) {
+    await page.getByRole('combobox', { name: label, exact: true }).click()
+    await page.getByRole('option', { name: option, exact: true }).click()
+}
+
 async function drag(page: Page, from: Locator, to: Locator) {
     const a = await from.boundingBox()
     const b = await to.boundingBox()
@@ -23,8 +29,8 @@ async function drag(page: Page, from: Locator, to: Locator) {
 // Test 1
 test('draw a wall, erase one cell of it, run BFS and see the shortest path', async ({ page }) => {
     await page.goto('/')
-    await page.getByLabel('Rows').selectOption('10')
-    await page.getByLabel('Columns').selectOption('20')
+    await choose(page, 'Rows', '10')
+    await choose(page, 'Columns', '20')
     await page.getByRole('button', { name: 'Clear', exact: true }).click()
     await expect(page.locator('.cell.wall')).toHaveCount(0)
 
@@ -54,4 +60,38 @@ test('the Locked goal map shows No path found', async ({ page }) => {
     await expect(stat(page, 'Status')).toHaveText('No path found')
     await expect(stat(page, 'Path length')).toHaveText('-')
     await expect(page.locator('.cell.path')).toHaveCount(0)
+})
+
+// Test 3
+test('the algorithm menu works with the mouse and the keyboard', async ({ page }) => {
+    await page.goto('/')
+    const menu = page.getByRole('combobox', { name: 'Algorithm', exact: true })
+    await expect(menu).toHaveText('BFS')
+
+    await menu.click()
+    await expect(page.getByRole('option')).toHaveCount(4)
+    await page.getByRole('option', { name: 'A*', exact: true }).click()
+    await expect(menu).toHaveText('A*')
+    await expect(page.getByRole('listbox')).toHaveCount(0)
+
+    // Up from A* goes to Dijkstra
+    await menu.focus()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowUp')
+    await page.keyboard.press('Enter')
+    await expect(menu).toHaveText('Dijkstra')
+
+    // Escape closes the list without changing the choice
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('listbox')).toHaveCount(0)
+    await expect(menu).toHaveText('Dijkstra')
+
+    // The click that closes the list does not draw a wall
+    const walls = await page.locator('.cell.wall').count()
+    await menu.click()
+    await cell(page, 2, 2).click({ force: true })
+    await expect(page.getByRole('listbox')).toHaveCount(0)
+    await expect(page.locator('.cell.wall')).toHaveCount(walls)
 })
