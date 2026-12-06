@@ -44,8 +44,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v6
+      # Each attempt gets its own artifact name, so a re-run does not find the one from the attempt before
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          name: github-pages-${{ github.run_attempt }}
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
