@@ -6,7 +6,8 @@ When you press Run, PathLab first runs the algorithm and gets the full result: e
 
 ```text
 App.tsx, components/   React UI
-hooks/                 the timer (useAnimationController)
+hooks/                 the timer, the theme, the guide and the keys (useAnimationController, useTheme, useGuide, useKeyboardShortcuts)
+guide/, shortcuts/     the guide steps, where the guide card goes, what each key does (guideSteps, placeCard, shortcutFor)
 playback/              playback state (playbackReducer)
 algorithms/            BFS, DFS, Dijkstra, A* and runPathfinding
 grid/, structures/     types, map helpers, queue, stack, min-heap
@@ -45,7 +46,7 @@ sequenceDiagram
     Hook->>Hook: clear the timer
 ```
 
-The colors are not stored anywhere. On every render `App` works them out from the result and the current step.
+The colors are not stored anywhere. On every render `App` works them out from the result and the current step. The start and the goal keep their own colors and their letters S and G, even when the path goes through them, so a path through 29 cells colors 27 of them yellow.
 
 ## Types
 
@@ -200,6 +201,56 @@ stateDiagram-v2
 - The slider has ten speeds. From level 7 on, each tick moves more than one step, up to 16.
 - The timer only runs while the status is `running`, and the reducer ignores ticks in every other state. So a late tick from an old run can never paint over a new map.
 
+## Keyboard shortcuts
+
+`shortcutFor(key, status, algorithm)` decides what a key does and returns `run`, `pause`, `resume`, `reset`, `algorithm` or `null`. It is a plain function, so every case has a unit test. Space depends on the playback status:
+
+| Status | Space |
+|---|---|
+| idle | run |
+| running | pause |
+| paused | resume |
+| finished | run again |
+
+R gives `null` while idle, like the disabled Reset button. 1 to 4 follow the order of the algorithm menu, and the key of the algorithm that is already picked gives `null`.
+
+`useKeyboardShortcuts` listens on the whole page and passes the key to `App`, which calls the same functions as the buttons. It skips keys held with Ctrl, Alt or Cmd, keys that repeat while held down, and keys sent to a menu. Space on a focused button presses that button, so the hook leaves it alone there. The buttons under the map are the exception: after a click on Run the focus stays on Run, and Space should pause instead of starting the search again. While the guide is open the hook is turned off, because the guide uses the keys itself.
+
+## Guide
+
+Each step in `guideSteps.ts` has a title, a text and the name of the part it points at. That part of the page carries the same name in a `data-guide` attribute, so the components do not know anything about the guide, and the steps can change without touching them.
+
+For each step the guide finds the part, darkens the rest of the page with a large shadow around it, and places the card with `placeCard`:
+
+```mermaid
+flowchart TD
+    begin(( )) --> target{"Does the step point at a part?"}
+    target -- no --> middle["Middle of the window"]
+    target -- yes --> below{"Room below the part?"}
+    below -- yes --> putBelow["Below the part, centered on it"]
+    below -- no --> above{"Room above it?"}
+    above -- yes --> putAbove["Above the part"]
+    above -- no --> right{"Room on the right?"}
+    right -- yes --> putRight["On the right, lined up with its top"]
+    right -- no --> left{"Room on the left?"}
+    left -- yes --> putLeft["On the left, lined up with its top"]
+    left -- no --> inside["Inside the part, at its bottom"]
+    middle --> finish((( )))
+    putBelow --> finish
+    putAbove --> finish
+    putRight --> finish
+    putLeft --> finish
+    inside --> finish
+
+    style begin fill:#333,stroke:#333
+```
+
+Every position is kept at least 12 px from the edges of the window. The card is measured before the browser draws it, so it never shows up in the wrong place first. Closing the guide saves `pathlab-guide-seen` in localStorage, and after that it only opens with the book button.
+
+## Theme
+
+All colors are CSS variables. `:root` holds the dark ones and `:root[data-theme='light']` replaces them, so switching the theme only changes one attribute on `<html>`. `useTheme` flips that attribute and saves the choice as `pathlab-theme` in localStorage.
+
 ## Design decisions
 
 1. Run first, animate later. The algorithms stay simple functions that return a result. Pause, Resume and Reset only change a step number, so there is never a half-finished search to keep track of.
@@ -210,8 +261,13 @@ stateDiagram-v2
 6. A head index in the queue instead of `shift()`. `shift()` moves every item one place to the left, which is O(n) on every call. Moving the head index is O(1).
 7. Any edit resets the playback. A result belongs to one map. If the old animation kept going after an edit, it would paint the old search on top of the new map.
 8. `runPathfinding` throws on bad input. The UI never puts the start or goal on a wall or outside the grid, so if it happens it is a bug, and a clear error is easier to find than a wrong animation.
+9. The theme is picked before React starts. A small script in `index.html` reads the saved choice, or the system setting if there is none, and sets `data-theme` right away. If `useTheme` did this after the first render, a light theme user would see the page flash dark on every load.
+10. My own menu instead of `<select>`. The list of a `<select>` is drawn by the browser and cannot be styled to match the page. The new menu follows the WAI-ARIA combobox pattern (`combobox`, `listbox` and `option` roles), so it still works with the keyboard and screen readers. Only a real mouse move changes the highlighted option. With `mouseenter`, a list opened with the keyboard under a mouse that is not moving jumped to the option under the mouse.
+11. Key rules in a plain function. `shortcutFor` has no React and no DOM, so all its cases are checked in unit tests. The hook only connects it to the page.
 
 ## Tests and deploy
 
-- 86 unit tests (Vitest) in `tests/` and 2 browser tests (Playwright) in `e2e/`.
+- 100 unit tests (Vitest) in `tests/` and 6 browser tests (Playwright) in `e2e/`.
+- The browser tests start as a visitor who has already seen the guide, so it does not cover the page. Only the guide test starts with nothing saved.
 - GitHub Actions runs lint, the tests and the build on every push. The site is only deployed to GitHub Pages from `main`, and only when everything passes.
+- Every deploy attempt uploads the site under its own name, so a failed deploy can be run again without finding the files of the attempt before.

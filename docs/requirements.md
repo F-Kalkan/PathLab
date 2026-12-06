@@ -20,6 +20,8 @@ flowchart LR
         speed([Change the speed])
         animate([Watch the animation])
         results([Read the results])
+        theme([Switch the theme])
+        guide([Follow the guide])
     end
 
     user --- walls
@@ -31,9 +33,13 @@ flowchart LR
     user --- run
     user --- control
     user --- speed
+    user --- theme
+    user --- guide
     run -. "«include»" .-> animate
     run -. "«include»" .-> results
 ```
+
+Choose, run and control can also be done with the keyboard (see v1.1 below).
 
 ## What v1 does
 
@@ -47,7 +53,15 @@ flowchart LR
 - Sample maps and a Clear button
 - A public demo on GitHub Pages
 
-Most of this is covered by the unit tests in `tests/` and the two browser tests in `e2e/`. The speed slider and the layout I checked by hand.
+## What v1.1 adds
+
+- Simple menus for the algorithm, the rows and the columns that work with the mouse and the keyboard
+- A light and a dark theme. On the first visit the page follows the system setting, after that it keeps the choice
+- A guide with 10 steps that opens on the first visit. Each step lights up one part of the page and explains it. The book button opens it again
+- Keyboard shortcuts: Space runs, pauses and resumes, R resets, and 1 to 4 pick the algorithm
+- The settings and the results sit in a second column next to the map. On a narrow screen they go under it
+
+Most of this is covered by the unit tests in `tests/` and the browser tests in `e2e/`. The speed slider and the layout I checked by hand.
 
 ## Rules for the search
 
@@ -63,8 +77,11 @@ Most of this is covered by the unit tests in `tests/` and the two browser tests 
 - The algorithms do not use React, so they can be tested without a browser.
 - A wrong start or goal gives a clear error instead of a crash.
 - Start and goal are shown with the letters S and G, not only with color.
+- The menus, the buttons and the guide also work with the keyboard.
+- The shortcut keys do nothing while the guide is open or a menu has the focus, and keys held with Ctrl, Alt or Cmd are left to the browser.
+- The theme and whether the guide was seen are saved in the browser (localStorage). Nothing is sent to a server.
 
-## Not in v1
+## Not yet
 
 - Diagonal moves or cells with different costs
 - Real maps or GPS
@@ -72,9 +89,8 @@ Most of this is covered by the unit tests in `tests/` and the two browser tests 
 
 ## Planned
 
-- A Step button and a step player
+- A step player, the cells waiting in the frontier and a pseudocode panel
+- A random maze, sharing a map with a link, and undo
+- Touch support for phones
 - Two algorithms side by side
-- A random maze button
-- Light and dark theme
-- Touch support
-- Weighted cells and more algorithms
+- Weighted cells, more algorithms and diagonal moves

@@ -13,9 +13,22 @@ PathLab is a web application that demonstrates the behavior of graph search and 
 - Draw and erase walls by clicking or dragging, and move the start and goal
 - Grid sizes from 10×10 to 40×40
 - Run, pause, resume and reset, with ten speed levels
+- Keyboard shortcuts for running the search and picking the algorithm
 - Live results: visited cells, path length, path cost and status
 - Four sample maps, each showing a different behavior
 - A clear "No path found" message when the goal cannot be reached
+- A light and a dark theme. The first visit follows the system setting, after that the page remembers your choice
+- A short guide that opens on the first visit and walks through the page. The book button opens it again
+
+## Keyboard Shortcuts
+
+| Key | What it does |
+|---|---|
+| Space | Run the search, or pause and resume it while it plays |
+| R | Reset the colors |
+| 1, 2, 3, 4 | Pick BFS, DFS, Dijkstra or A\* |
+
+The keys do nothing while the guide is open or a menu has the focus.
 
 ## Algorithms
 
@@ -55,13 +68,13 @@ npm run lint     # check the code style
 
 ## Tests
 
-- 86 unit tests (Vitest) check the grid, the queue, stack and min-heap, the four algorithms, map editing, the sample maps and the playback state, all without a browser.
-- 2 browser tests (Playwright) draw walls, run a search and read the results panel, including the "No path found" case.
+- 100 unit tests (Vitest) check the grid, the queue, stack and min-heap, the four algorithms, map editing, the sample maps, the playback state, where the guide card goes and what each shortcut key does, all without a browser.
+- 6 browser tests (Playwright) draw walls, run a search and read the results panel, including the "No path found" case. They also use the menus with the mouse and the keyboard, switch the theme, go through the guide and press the shortcut keys.
 - GitHub Actions runs all of them on every push, and only puts a new version of the site online when they pass.
 
 ## Documentation
 
-- [Requirements](docs/requirements.md): what v1 does, the search rules and a use case diagram
+- [Requirements](docs/requirements.md): what PathLab does, the search rules and a use case diagram
 - [Architecture](docs/architecture.md): how the code is built and why, with sequence, class, activity and state diagrams
 
 ## Project Structure
@@ -71,8 +84,10 @@ src/grid/        grid types, map parsing and editing, sample maps, neighbor sear
 src/structures/  queue, stack and min-heap
 src/algorithms/  search algorithms and the function that runs them
 src/playback/    playback state for run, pause, resume and reset
-src/hooks/       the timer that moves the playback forward
-src/components/  grid, controls, results panel and sample maps
+src/guide/       the guide steps and where the guide card goes
+src/shortcuts/   what each shortcut key does
+src/hooks/       the playback timer, the theme, the guide and the keyboard shortcuts
+src/components/  grid, menus, toolbars, settings, results panel, guide and sample maps
 tests/           unit tests
 e2e/             browser tests
 docs/            requirements, architecture and the demo GIF
