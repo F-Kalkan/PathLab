@@ -90,8 +90,13 @@ test('the algorithm menu works with the mouse and the keyboard', async ({ page }
     await page.keyboard.press('Enter')
     await expect(menu).toHaveText('Dijkstra')
 
-    // Escape closes the list without changing the choice
+    // The mouse is still where A* was clicked, so the list opens under it. As long as the mouse does not move,
+    // the highlight stays on Dijkstra. The wait gives the browser time to notice what is under the mouse
     await page.keyboard.press('ArrowDown')
+    await page.waitForTimeout(300)
+    await expect(page.locator('.dropdown-option.active')).toHaveText('Dijkstra')
+
+    // Escape closes the list without changing the choice
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Escape')
     await expect(page.getByRole('listbox')).toHaveCount(0)

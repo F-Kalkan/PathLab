@@ -107,7 +107,9 @@ export function Dropdown<T extends string | number>({ label, value, options, onC
                                 role="option"
                                 aria-selected={i === selected}
                                 className={i === active ? 'dropdown-option active' : 'dropdown-option'}
-                                onMouseEnter={() => setActive(i)}
+                                // Only a real mouse move changes the highlight. With mouseenter, a list opened
+                                // with the keyboard under a still mouse would jump to the option under it
+                                onMouseMove={() => setActive(i)}
                                 onClick={() => choose(i)}
                             >
                                 {option.label}
