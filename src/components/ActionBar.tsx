@@ -15,8 +15,8 @@ export function ActionBar(props: ActionBarProps) {
     const { status, speed } = props
 
     return (
-        <div className="toolbar actions">
-            <button className="button primary" onClick={props.onRun}>Run</button>
+        <div className="toolbar actions" data-guide="actions">
+            <button className="button primary" onClick={props.onRun} data-guide="run">Run</button>
             <button className="button" onClick={props.onPause} disabled={status !== 'running'}>Pause</button>
             <button className="button" onClick={props.onResume} disabled={status !== 'paused'}>Resume</button>
             <button className="button" onClick={props.onReset} disabled={status === 'idle'}>Reset</button>

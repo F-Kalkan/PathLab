@@ -26,9 +26,11 @@ const sizeOptions = [10, 15, 20, 25, 30, 35, 40].map(size => ({ value: size, lab
 export function Controls({ algorithm, tool, rows, cols, onAlgorithmChange, onToolChange, onSizeChange }: ControlsProps) {
     return (
         <div className="toolbar controls">
-            <Dropdown label="Algorithm" value={algorithm} options={algorithmOptions} onChange={onAlgorithmChange} />
+            <div data-guide="algorithm">
+                <Dropdown label="Algorithm" value={algorithm} options={algorithmOptions} onChange={onAlgorithmChange} />
+            </div>
             <span className="divider" />
-            <div className="segmented">
+            <div className="segmented" data-guide="tools">
                 {tools.map(t => (
                     <button
                         key={t.value}
@@ -40,8 +42,10 @@ export function Controls({ algorithm, tool, rows, cols, onAlgorithmChange, onToo
                 ))}
             </div>
             <span className="divider" />
-            <Dropdown label="Rows" value={rows} options={sizeOptions} onChange={newRows => onSizeChange(newRows, cols)} />
-            <Dropdown label="Columns" value={cols} options={sizeOptions} onChange={newCols => onSizeChange(rows, newCols)} />
+            <div className="size-menus" data-guide="size">
+                <Dropdown label="Rows" value={rows} options={sizeOptions} onChange={newRows => onSizeChange(newRows, cols)} />
+                <Dropdown label="Columns" value={cols} options={sizeOptions} onChange={newCols => onSizeChange(rows, newCols)} />
+            </div>
         </div>
     )
 }

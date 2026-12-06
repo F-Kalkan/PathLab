@@ -35,7 +35,7 @@ function Preview({ map }: { map: GridMap }) {
 
 export function SampleMaps({ current, onSelect }: SampleMapsProps) {
     return (
-        <section className="samples">
+        <section className="samples" data-guide="samples">
             <h2 className="samples-title">Sample maps</h2>
             <div className="sample-list">
                 {sampleMaps.map(sample => (

@@ -35,7 +35,7 @@ export function Stats({ algorithm, playback }: StatsProps) {
     const found = isFinished && result.found
 
     return (
-        <div className="stats">
+        <div className="stats" data-guide="results">
             <h2 className="stats-title">Results</h2>
             <div className="stat">
                 <span>Algorithm</span>

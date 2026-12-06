@@ -3,6 +3,7 @@ import { runPathfinding } from './algorithms/runPathfinding'
 import { ActionBar } from './components/ActionBar'
 import { Controls } from './components/Controls'
 import { Grid } from './components/Grid'
+import { Guide } from './components/Guide'
 import { SampleMaps } from './components/SampleMaps'
 import { Settings } from './components/Settings'
 import { Stats } from './components/Stats'
@@ -11,6 +12,7 @@ import { createEmptyMap, moveGoal, moveStart, resizeMap, setWall, type Tool } fr
 import { sampleMaps } from './grid/sampleMaps'
 import type { AlgorithmName, GridMap, Position } from './grid/types'
 import { useAnimationController } from './hooks/useAnimationController'
+import { useGuide } from './hooks/useGuide'
 import { useTheme } from './hooks/useTheme'
 
 const hints: Record<Tool, string> = {
@@ -42,6 +44,7 @@ function App() {
     const [speed, setSpeed] = useState(8)
     const playback = useAnimationController(speeds[speed - 1].delay, speeds[speed - 1].steps)
     const { theme, toggleTheme } = useTheme()
+    const guide = useGuide()
 
     const rows = map.grid.length
     const cols = map.grid[0].length
@@ -102,8 +105,8 @@ function App() {
                     onToolChange={setTool}
                     onSizeChange={(newRows, newCols) => changeMap(resizeMap(map, newRows, newCols))}
                 />
-                <Settings theme={theme} onToggleTheme={toggleTheme} />
-                <div className="board">
+                <Settings theme={theme} onToggleTheme={toggleTheme} onOpenGuide={guide.openGuide} />
+                <div className="board" data-guide="grid">
                     <Grid
                         grid={map.grid}
                         start={map.start}
@@ -129,6 +132,7 @@ function App() {
             </div>
             <p className="hint">{hints[tool]}</p>
             <SampleMaps current={map} onSelect={changeMap} />
+            {guide.isOpen && <Guide onClose={guide.closeGuide} />}
         </div>
     )
 }

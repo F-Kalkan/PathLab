@@ -13,6 +13,7 @@
     --found: #4ade80;
     --no-path: #f87171;
     --shadow: rgba(0, 0, 0, 0.4);
+    --scrim: rgba(0, 0, 0, 0.6);
 
     --empty: #d4d4d8;
     --wall: #1f2937;
@@ -36,6 +37,7 @@
     --found: #16a34a;
     --no-path: #dc2626;
     --shadow: rgba(0, 0, 0, 0.12);
+    --scrim: rgba(15, 23, 42, 0.45);
 
     --empty: #e5e7eb;
     --wall: #374151;
@@ -288,6 +290,7 @@ body {
 /* No frame here: each button is a small panel of its own */
 .settings {
     display: flex;
+    justify-content: flex-end;
     align-items: center;
     gap: 8px;
 }
@@ -299,7 +302,6 @@ body {
     box-sizing: border-box;
     width: 92px;
     height: 46px;
-    margin-left: auto;
     padding: 5px;
     background: var(--panel);
     border: 1px solid var(--panel-border);
@@ -502,4 +504,122 @@ body {
 .sample-hint {
     font-size: 13px;
     color: var(--muted);
+}
+
+/* Rows and Columns together, so the guide can point at both */
+.size-menus {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* A round button that looks like a small panel, like the book that opens the guide */
+.round-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 50%;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.round-button:hover {
+    border-color: var(--muted);
+    color: var(--text-strong);
+}
+
+.round-button:focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 2px;
+}
+
+/* When the guide scrolls a part into view, it leaves some room so the lit outline is not cut off */
+[data-guide] {
+    scroll-margin: 24px;
+}
+
+/* The guide sits above everything on the page, even an open menu */
+.guide-blocker {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+}
+
+.guide-dim {
+    position: fixed;
+    inset: 0;
+    z-index: 21;
+    background: var(--scrim);
+}
+
+/* The lit part: its huge shadow darkens the rest of the page. It slides from one part to the next */
+.guide-hole {
+    position: fixed;
+    z-index: 21;
+    border-radius: 14px;
+    box-shadow: 0 0 0 9999px var(--scrim);
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    transition: left 0.25s, top 0.25s, width 0.25s, height 0.25s;
+}
+
+.guide-card {
+    position: fixed;
+    z-index: 22;
+    box-sizing: border-box;
+    width: 320px;
+    max-width: calc(100vw - 24px);
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px var(--shadow);
+}
+
+.guide-progress {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.guide-title {
+    margin: 4px 0 6px;
+    font-size: 17px;
+    color: var(--text-strong);
+}
+
+.guide-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.guide-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.guide-spacer {
+    flex: 1;
+}
+
+.guide-skip {
+    padding: 6px 4px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+}
+
+.guide-skip:hover {
+    color: var(--text-strong);
 }

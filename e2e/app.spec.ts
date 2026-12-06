@@ -1,5 +1,14 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
+// Every test starts as someone who has seen the guide before, so it does not cover the page.
+// The guide test below starts with nothing saved instead.
+test.use({
+    storageState: {
+        cookies: [],
+        origins: [{ origin: 'http://localhost:5173', localStorage: [{ name: 'pathlab-guide-seen', value: 'true' }] }],
+    },
+})
+
 // The cells are drawn row by row, so the cell at (row, col) is number row * cols + col
 function cell(page: Page, row: number, col: number, cols = 20): Locator {
     return page.locator('.grid .cell').nth(row * cols + col)
@@ -113,4 +122,42 @@ test('the theme follows the system first, then the saved choice', async ({ page 
     await page.reload()
     await expect(html).toHaveAttribute('data-theme', 'light')
     await expect(darkTheme).not.toBeChecked()
+})
+
+test.describe('on the first visit', () => {
+    test.use({ storageState: { cookies: [], origins: [] } })
+
+    // Test 5
+    test('the guide opens by itself, can be skipped, and the book button opens it again', async ({ page }) => {
+        await page.goto('/')
+        const guide = page.getByRole('dialog')
+        await expect(guide).toContainText('Step 1 of 10')
+
+        await guide.getByRole('button', { name: 'Next' }).click()
+        await expect(guide).toContainText('Step 2 of 10')
+        await guide.getByRole('button', { name: 'Back' }).click()
+        await expect(guide).toContainText('Step 1 of 10')
+        await guide.getByRole('button', { name: 'Skip' }).click()
+        await expect(guide).toHaveCount(0)
+
+        // It does not open by itself a second time
+        await page.reload()
+        await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeVisible()
+        await expect(guide).toHaveCount(0)
+
+        // The book button starts it again from the first step, and the last step has Finish
+        await page.getByRole('button', { name: 'Open the guide' }).click()
+        await expect(guide).toContainText('Step 1 of 10')
+        for (let step = 2; step <= 10; step++) {
+            await guide.getByRole('button', { name: 'Next' }).click()
+            await expect(guide).toContainText(`Step ${step} of 10`)
+        }
+        await guide.getByRole('button', { name: 'Finish' }).click()
+        await expect(guide).toHaveCount(0)
+
+        // Escape closes it too
+        await page.getByRole('button', { name: 'Open the guide' }).click()
+        await page.keyboard.press('Escape')
+        await expect(guide).toHaveCount(0)
+    })
 })
