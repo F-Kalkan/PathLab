@@ -13,7 +13,7 @@ export const guideSteps: GuideStep[] = [
     {
         target: 'algorithm',
         title: 'Pick an algorithm',
-        text: 'Choose which algorithm searches the grid. Each one looks at the cells in a different order.',
+        text: 'Choose which algorithm searches the grid. Each one looks at the cells in a different order. The keys 1 to 4 pick them too.',
     },
     {
         target: 'tools',
@@ -33,12 +33,12 @@ export const guideSteps: GuideStep[] = [
     {
         target: 'run',
         title: 'Run the search',
-        text: 'The cells the algorithm visits light up in blue, one by one. When it reaches the goal, the path is drawn in yellow.',
+        text: 'Press Run or the Space key. The cells the algorithm visits light up in blue, one by one. When it reaches the goal, the path is drawn in yellow.',
     },
     {
         target: 'actions',
         title: 'Control the animation',
-        text: 'Pause stops the animation and Resume goes on from the same place. Reset clears the colors. The slider sets the speed, and Clear empties the map.',
+        text: 'Pause stops the animation and Resume goes on from the same place. Reset clears the colors. The slider sets the speed, and Clear empties the map. On the keyboard, Space pauses and resumes, and R resets.',
     },
     {
         target: 'results',

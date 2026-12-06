@@ -166,3 +166,28 @@ test.describe('on the first visit', () => {
         await expect(guide).toHaveCount(0)
     })
 })
+
+// Test 6
+test('Space runs, pauses and resumes, R resets and the number keys pick the algorithm', async ({ page }) => {
+    await page.goto('/')
+    const status = stat(page, 'Status')
+    // The slowest speed, so the search is still going between the key presses
+    await page.locator('.slider').fill('1')
+
+    await page.keyboard.press('Space')
+    await expect(status).toHaveText('Searching')
+    await page.keyboard.press('Space')
+    await expect(status).toHaveText('Paused')
+    await page.keyboard.press('Space')
+    await expect(status).toHaveText('Searching')
+    await page.keyboard.press('r')
+    await expect(status).toHaveText('Ready')
+
+    await page.keyboard.press('3')
+    await expect(page.getByRole('combobox', { name: 'Algorithm', exact: true })).toHaveText('Dijkstra')
+
+    // After a click on Run the button has the focus. Space still pauses, it does not press Run again
+    await page.getByRole('button', { name: 'Run', exact: true }).click()
+    await page.keyboard.press('Space')
+    await expect(status).toHaveText('Paused')
+})

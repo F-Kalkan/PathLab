@@ -13,7 +13,9 @@ import { sampleMaps } from './grid/sampleMaps'
 import type { AlgorithmName, GridMap, Position } from './grid/types'
 import { useAnimationController } from './hooks/useAnimationController'
 import { useGuide } from './hooks/useGuide'
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
 import { useTheme } from './hooks/useTheme'
+import { shortcutFor } from './shortcuts/shortcutFor'
 
 const hints: Record<Tool, string> = {
     wall: 'Click an empty cell to add a wall, or a wall to remove it. Drag to draw more.',
@@ -87,6 +89,23 @@ function App() {
     function handleRun() {
         playback.run(runPathfinding(algorithm, map.grid, map.start, map.goal))
     }
+
+    // A key does the same as the button it stands for. Returns false for a key that does nothing right now
+    function handleShortcut(key: string): boolean {
+        const shortcut = shortcutFor(key, playback.state.status, algorithm)
+        if (shortcut === null) return false
+        switch (shortcut.type) {
+            case 'run': handleRun(); break
+            case 'pause': playback.pause(); break
+            case 'resume': playback.resume(); break
+            case 'reset': playback.reset(); break
+            case 'algorithm': handleAlgorithmChange(shortcut.algorithm); break
+        }
+        return true
+    }
+
+    // While the guide is open, the keys move through the guide instead
+    useKeyboardShortcuts(!guide.isOpen, handleShortcut)
 
     return (
         <div className="app">
